@@ -1,14 +1,17 @@
 -- Siriguela Hub © 2026
 -- Proibido renomear, revender ou reivindicar autoria
 
--- 🍊 SIRIGUELA HUB | FINAL DEFINITIVO | YEET CLÁSSICO
--- Script grande, estável, não compactado
+-- 🍊 SIRIGUELA HUB | FINAL DEFINITIVO | YEET INSANO
+-- Script grande, não compactado
+-- Fling atualizado para força máxima
 
 pcall(function()
     game:GetService("CoreGui"):FindFirstChild("SiriguelaHub"):Destroy()
 end)
 
+------------------------------------------------
 -- SERVICES
+------------------------------------------------
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UIS = game:GetService("UserInputService")
@@ -17,13 +20,17 @@ local StarterGui = game:GetService("StarterGui")
 local LP = Players.LocalPlayer
 local Camera = workspace.CurrentCamera
 
+------------------------------------------------
 -- CORES
+------------------------------------------------
 local ORANGE_DARK  = Color3.fromRGB(180, 90, 0)
 local ORANGE_BTN   = Color3.fromRGB(255, 170, 60)
 local ORANGE_LIGHT = Color3.fromRGB(255, 210, 130)
 local WHITE = Color3.new(1,1,1)
 
+------------------------------------------------
 -- GUI BASE
+------------------------------------------------
 local Gui = Instance.new("ScreenGui")
 Gui.Name = "SiriguelaHub"
 Gui.Parent = game:GetService("CoreGui")
@@ -37,7 +44,9 @@ Main.BorderSizePixel = 0
 Main.Active = true
 Main.Draggable = true
 
+------------------------------------------------
 -- TOPO
+------------------------------------------------
 local Top = Instance.new("Frame", Main)
 Top.Size = UDim2.new(1, 0, 0, 34)
 Top.BackgroundColor3 = ORANGE_BTN
@@ -47,12 +56,11 @@ local Title = Instance.new("TextLabel", Top)
 Title.Size = UDim2.new(1, -70, 1, 0)
 Title.Position = UDim2.new(0, 10, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "🍊 Siriguela Hub | Yeet Edition"
+Title.Text = "🍊 Siriguela Hub | Yeet Insano"
 Title.Font = Enum.Font.GothamBold
 Title.TextSize = 14
 Title.TextColor3 = WHITE
 Title.TextXAlignment = Enum.TextXAlignment.Left
-Title.ZIndex = 2
 
 local Close = Instance.new("TextButton", Top)
 Close.Size = UDim2.new(0, 34, 0, 34)
@@ -65,37 +73,21 @@ Close.MouseButton1Click:Connect(function()
     Gui:Destroy()
 end)
 
-local Minimize = Instance.new("TextButton", Top)
-Minimize.Size = UDim2.new(0, 34, 0, 34)
-Minimize.Position = UDim2.new(1, -70, 0, 0)
-Minimize.Text = "-"
-Minimize.BackgroundColor3 = Color3.fromRGB(100,50,0)
-Minimize.TextColor3 = WHITE
-Minimize.BorderSizePixel = 0
-
-local minimized = false
-
+------------------------------------------------
 -- CONTENT
+------------------------------------------------
 local Content = Instance.new("Frame", Main)
 Content.Position = UDim2.new(0, 0, 0, 34)
 Content.Size = UDim2.new(1, 0, 1, -34)
 Content.BackgroundTransparency = 1
 
-Minimize.MouseButton1Click:Connect(function()
-    minimized = not minimized
-    for _,v in pairs(Content:GetChildren()) do
-        if v ~= Tabs then
-            v.Visible = not minimized
-        end
-    end
-end)
-
--- ABAS LATERAIS
+------------------------------------------------
+-- ABAS
+------------------------------------------------
 local Tabs = Instance.new("Frame", Content)
 Tabs.Size = UDim2.new(0, 140, 1, 0)
 Tabs.BackgroundColor3 = ORANGE_BTN
 Tabs.BorderSizePixel = 0
-Tabs.ZIndex = 2
 
 local function TabButton(txt, y, cb)
     local b = Instance.new("TextButton", Tabs)
@@ -108,26 +100,16 @@ local function TabButton(txt, y, cb)
     b.TextColor3 = WHITE
     b.BorderSizePixel = 0
     b.MouseButton1Click:Connect(cb)
-    return b
 end
 
--- PÁGINAS COM SCROLL
 local function Page()
     local f = Instance.new("ScrollingFrame", Content)
     f.Position = UDim2.new(0, 140, 0, 0)
     f.Size = UDim2.new(1, -140, 1, 0)
     f.CanvasSize = UDim2.new(0,0,0,0)
     f.ScrollBarThickness = 6
+    f.Visible = false
     f.BackgroundTransparency = 1
-
-    local layout = Instance.new("UIListLayout")
-    layout.Parent = f
-    layout.SortOrder = Enum.SortOrder.LayoutOrder
-    layout.Padding = UDim.new(0,5)
-    layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-        f.CanvasSize = UDim2.new(0,0,0,layout.AbsoluteContentSize.Y + 10)
-    end)
-
     return f
 end
 
@@ -135,26 +117,33 @@ local Troll   = Page()
 local Cmds    = Page()
 local PlayerP = Page()
 local Tools   = Page()
+local Credits = Page()
 
 Troll.Visible = true
 
 TabButton("Troll", 10, function()
-    Troll.Visible=true Cmds.Visible=false PlayerP.Visible=false Tools.Visible=false
+    Troll.Visible=true Cmds.Visible=false PlayerP.Visible=false Tools.Visible=false Credits.Visible=false
 end)
 TabButton("Cmds", 45, function()
-    Troll.Visible=false Cmds.Visible=true PlayerP.Visible=false Tools.Visible=false
+    Troll.Visible=false Cmds.Visible=true PlayerP.Visible=false Tools.Visible=false Credits.Visible=false
 end)
 TabButton("Player", 80, function()
-    Troll.Visible=false Cmds.Visible=false PlayerP.Visible=true Tools.Visible=false
+    Troll.Visible=false Cmds.Visible=false PlayerP.Visible=true Tools.Visible=false Credits.Visible=false
 end)
 TabButton("Tools", 115, function()
-    Troll.Visible=false Cmds.Visible=false PlayerP.Visible=false Tools.Visible=true
+    Troll.Visible=false Cmds.Visible=false PlayerP.Visible=false Tools.Visible=true Credits.Visible=false
+end)
+TabButton("Créditos", 150, function()
+    Troll.Visible=false Cmds.Visible=false PlayerP.Visible=false Tools.Visible=false Credits.Visible=true
 end)
 
--- FUNÇÃO BOTÃO
-local function Button(parent, text, cb)
+------------------------------------------------
+-- FUNÇÃO BOTÃO PADRÃO
+------------------------------------------------
+local function Button(parent, text, y, cb)
     local b = Instance.new("TextButton", parent)
     b.Size = UDim2.new(1, -20, 0, 30)
+    b.Position = UDim2.new(0, 10, 0, y)
     b.Text = text
     b.Font = Enum.Font.GothamBold
     b.TextSize = 13
@@ -165,30 +154,26 @@ local function Button(parent, text, cb)
     return b
 end
 
--- =====================================
--- ABA TROLL
--- =====================================
+------------------------------------------------
+-- TROLL | LISTA DE PLAYERS + VIEW + TP + Fling + Toque + Black Hole
+------------------------------------------------
 local SelectedPlayer = nil
 local viewOn = false
 
--- LISTA DE PLAYERS
-local PlayerList = Instance.new("ScrollingFrame", Troll)
-PlayerList.Size = UDim2.new(1, -20, 0, 180)
-PlayerList.Position = UDim2.new(0, 10, 0, 10)
-PlayerList.BackgroundTransparency = 1
+local ListFrame = Instance.new("Frame", Troll)
+ListFrame.Size = UDim2.new(1, -20, 0, 160)
+ListFrame.Position = UDim2.new(0, 10, 0, 10)
+ListFrame.BackgroundTransparency = 1
+
+local PlayerList = Instance.new("ScrollingFrame", ListFrame)
+PlayerList.Size = UDim2.new(1, 0, 1, -30)
+PlayerList.CanvasSize = UDim2.new(0,0,0,0)
 PlayerList.ScrollBarThickness = 6
+PlayerList.BackgroundTransparency = 1
 
-local layout = Instance.new("UIListLayout")
-layout.Parent = PlayerList
-layout.SortOrder = Enum.SortOrder.LayoutOrder
-layout.Padding = UDim.new(0,5)
-layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-    PlayerList.CanvasSize = UDim2.new(0,0,0,layout.AbsoluteContentSize.Y + 10)
-end)
-
-local RefreshBtn = Instance.new("TextButton", Troll)
-RefreshBtn.Size = UDim2.new(0.5,-5,0,26)
-RefreshBtn.Position = UDim2.new(0,10,0,200)
+local RefreshBtn = Instance.new("TextButton", ListFrame)
+RefreshBtn.Size = UDim2.new(0.5, -5, 0, 26)
+RefreshBtn.Position = UDim2.new(0, 0, 1, -26)
 RefreshBtn.Text = "Atualizar"
 RefreshBtn.BackgroundColor3 = ORANGE_LIGHT
 RefreshBtn.TextColor3 = Color3.new(0,0,0)
@@ -198,10 +183,12 @@ local function RefreshPlayers()
     for _,v in pairs(PlayerList:GetChildren()) do
         if v:IsA("TextButton") then v:Destroy() end
     end
+    local y = 0
     for _,p in pairs(Players:GetPlayers()) do
         if p ~= LP then
             local b = Instance.new("TextButton", PlayerList)
-            b.Size = UDim2.new(1,-5,0,26)
+            b.Size = UDim2.new(1, -5, 0, 26)
+            b.Position = UDim2.new(0, 0, 0, y)
             b.Text = p.Name
             b.BackgroundColor3 = ORANGE_DARK
             b.TextColor3 = WHITE
@@ -209,14 +196,16 @@ local function RefreshPlayers()
             b.MouseButton1Click:Connect(function()
                 SelectedPlayer = p
             end)
+            y = y + 28
         end
     end
+    PlayerList.CanvasSize = UDim2.new(0,0,0,y)
 end
+
 RefreshBtn.MouseButton1Click:Connect(RefreshPlayers)
 RefreshPlayers()
 
--- VIEW TOGGLE
-Button(Troll, "View (Toggle)", function()
+Button(Troll, "View (Toggle)", 180, function()
     viewOn = not viewOn
 end)
 
@@ -233,16 +222,15 @@ RunService.RenderStepped:Connect(function()
     end
 end)
 
--- TP PLAYER SELECIONADO
-Button(Troll, "TP Player Selecionado", function()
+Button(Troll, "TP Player Selecionado", 215, function()
     if SelectedPlayer and SelectedPlayer.Character and LP.Character then
         LP.Character:WaitForChild("HumanoidRootPart").CFrame =
             SelectedPlayer.Character:WaitForChild("HumanoidRootPart").CFrame * CFrame.new(0,0,2)
     end
 end)
 
--- YEET CLÁSSICO (FLING)
-Button(Troll, "Fling Selecionado (Yeet)", function()
+-- Fling insano
+Button(Troll, "Fling Selecionado (Yeet Insano)", 250, function()
     if not SelectedPlayer then return end
     if not LP.Character or not SelectedPlayer.Character then return end
 
@@ -250,42 +238,34 @@ Button(Troll, "Fling Selecionado (Yeet)", function()
     local thrp = SelectedPlayer.Character:FindFirstChild("HumanoidRootPart")
     if not hrp or not thrp then return end
 
-    if hrp:FindFirstChild("YeetForce") then hrp.YeetForce:Destroy() end
-
-    local Thrust = Instance.new("BodyThrust")
+    local Thrust = Instance.new("BodyThrust", hrp)
+    Thrust.Force = Vector3.new(1e6,1e6,1e6) -- força insana
     Thrust.Name = "YeetForce"
-    Thrust.MaxForce = Vector3.new(1e9,1e9,1e9)
-    Thrust.Parent = hrp
 
-    local Run = RunService.Heartbeat:Connect(function()
-        if not SelectedPlayer or not SelectedPlayer.Character then
-            Thrust:Destroy()
-            Run:Disconnect()
-            return
-        end
-        thrp = SelectedPlayer.Character:FindFirstChild("HumanoidRootPart")
-        if thrp then
+    task.spawn(function()
+        while SelectedPlayer and SelectedPlayer.Character and thrp.Parent do
             hrp.CFrame = thrp.CFrame
             Thrust.Location = thrp.Position
+            RunService.Heartbeat:Wait()
         end
+        Thrust:Destroy()
     end)
 end)
 
--- TOQUE FLING
-Button(Troll, "Toque Fling", function()
+Button(Troll, "Toque Fling", 285, function()
     loadstring(game:HttpGet("https://pastebin.com/raw/LgZwZ7ZB", true))()
 end)
 
--- BLACK HOLE
-Button(Troll, "Black Hole", function()
+Button(Troll, "Black Hole", 320, function()
     loadstring(game:HttpGet("https://raw.githubusercontent.com/diraDJ83/black-hole/refs/heads/main/trou%20noir.lua"))()
 end)
 
--- =====================================
--- PLAYER MODS
--- =====================================
+------------------------------------------------
+-- PLAYER (MOVIMENTO / MODS)
+------------------------------------------------
 local noclip = false
-Button(PlayerP, "Noclip (Toggle)", function()
+
+Button(PlayerP, "Noclip (Toggle)", 10, function()
     noclip = not noclip
 end)
 
@@ -299,10 +279,71 @@ RunService.Stepped:Connect(function()
     end
 end)
 
--- =====================================
+-- Sliders / modificadores
+local function Slider(parent, text, min, max, y, apply)
+    local val = min
+    local lbl = Instance.new("TextLabel", parent)
+    lbl.Size = UDim2.new(1,-20,0,20)
+    lbl.Position = UDim2.new(0,10,0,y)
+    lbl.BackgroundTransparency = 1
+    lbl.Text = text..": "..val
+    lbl.TextColor3 = WHITE
+    lbl.Font = Enum.Font.GothamBold
+    lbl.TextSize = 14
+
+    local bg = Instance.new("Frame", parent)
+    bg.Size = UDim2.new(1,-20,0,8)
+    bg.Position = UDim2.new(0,10,0,y+25)
+    bg.BackgroundColor3 = ORANGE_DARK
+    bg.BorderSizePixel = 0
+
+    local fill = Instance.new("Frame", bg)
+    fill.Size = UDim2.new(0,0,1,0)
+    fill.BackgroundColor3 = ORANGE_BTN
+    fill.BorderSizePixel = 0
+
+    local knob = Instance.new("Frame", bg)
+    knob.Size = UDim2.new(0,16,0,16)
+    knob.Position = UDim2.new(0,-8,0,-4)
+    knob.BackgroundColor3 = ORANGE_LIGHT
+    knob.BorderSizePixel = 0
+
+    local dragging = false
+
+    knob.InputBegan:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.MouseButton1 then dragging=true end
+    end)
+    knob.InputEnded:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.MouseButton1 then dragging=false end
+    end)
+    UIS.InputChanged:Connect(function(i)
+        if dragging and i.UserInputType == Enum.UserInputType.MouseMovement then
+            local x = math.clamp(i.Position.X - bg.AbsolutePosition.X,0,bg.AbsoluteSize.X)
+            local pct = x / bg.AbsoluteSize.X
+            val = math.floor(min + (max-min)*pct)
+            fill.Size = UDim2.new(pct,0,1,0)
+            knob.Position = UDim2.new(pct,-8,0,-4)
+            lbl.Text = text..": "..val
+            apply(val)
+        end
+    end)
+end
+
+Slider(PlayerP,"Speed",16,200,50,function(v)
+    if LP.Character then LP.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = v end
+end)
+Slider(PlayerP,"Jump",50,300,120,function(v)
+    if LP.Character then LP.Character:FindFirstChildOfClass("Humanoid").JumpPower = v end
+end)
+Slider(PlayerP,"Gravity",10,300,190,function(v)
+    workspace.Gravity = v
+end)
+
+------------------------------------------------
 -- TOOLS
--- =====================================
-Button(Tools, "TP Tool", function()
+------------------------------------------------
+-- TP Tool
+Button(Tools, "TP Tool", 10, function()
     local t = Instance.new("Tool")
     t.Name = "TP Tool"
     t.RequiresHandle = false
@@ -315,3 +356,67 @@ Button(Tools, "TP Tool", function()
         end
     end)
 end)
+
+-- Select Tool placeholder
+Button(Tools, "Select Tool", 45, function()
+    -- Você pode adicionar a lógica para Select Tool
+end)
+
+-- Gravity Tool
+Button(Tools, "Gravity Tool", 80, function()
+    local t = Instance.new("Tool")
+    t.Name = "Gravity Tool"
+    t.RequiresHandle = false
+    t.Parent = LP.Backpack
+
+    local dragging = false
+    local bodyPos = nil
+    local target = nil
+
+    t.Activated:Connect(function()
+        local m = LP:GetMouse()
+        if m.Target and m.Target:IsA("BasePart") and not m.Target.Anchored then
+            target = m.Target
+            dragging = true
+
+            bodyPos = Instance.new("BodyPosition")
+            bodyPos.MaxForce = Vector3.new(1e5,1e5,1e5)
+            bodyPos.P = 1e5
+            bodyPos.Position = target.Position
+            bodyPos.Parent = target
+
+            local conn
+            conn = RunService.RenderStepped:Connect(function()
+                if dragging and target and bodyPos then
+                    local mousePos = m.Hit.Position
+                    bodyPos.Position = Vector3.new(mousePos.X, mousePos.Y + 3, mousePos.Z)
+                else
+                    if conn then conn:Disconnect() end
+                end
+            end)
+        end
+    end)
+
+    t.Deactivated:Connect(function()
+        dragging = false
+        if bodyPos then
+            bodyPos:Destroy()
+            bodyPos = nil
+            target = nil
+        end
+    end)
+end)
+
+------------------------------------------------
+-- CRÉDITOS
+------------------------------------------------
+local C = Instance.new("TextLabel", Credits)
+C.Size = UDim2.new(1, -20, 1, -20)
+C.Position = UDim2.new(0, 10, 0, 10)
+C.BackgroundTransparency = 1
+C.TextWrapped = true
+C.TextYAlignment = Enum.TextYAlignment.Top
+C.Text = "🍊 Siriguela Hub\n\nYeet Insano integrado\nTodos os mods, tools e movimentos\n2026"
+C.TextColor3 = WHITE
+C.Font = Enum.Font.GothamBold
+C.TextSize = 14
