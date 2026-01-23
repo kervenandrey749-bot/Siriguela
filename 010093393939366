@@ -1,91 +1,109 @@
--- 🍊 SIRIGUELA HUB | FINAL ESTÁVEL
+-- Siriguela Hub © 2026
+-- Proibido renomear, revender ou reivindicar autoria
+
+-- 🍊 SIRIGUELA HUB | FINAL DEFINITIVO | YEET CLÁSSICO
+-- Script grande, estável, não compactado
+
 pcall(function()
     game:GetService("CoreGui"):FindFirstChild("SiriguelaHub"):Destroy()
 end)
 
+-- SERVICES
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local StarterGui = game:GetService("StarterGui")
+
 local LP = Players.LocalPlayer
+local Camera = workspace.CurrentCamera
 
 -- CORES
-local ORANGE_DARK = Color3.fromRGB(180,90,0)
-local ORANGE_BTN  = Color3.fromRGB(255,140,0)
-local ORANGE_LIGHT = Color3.fromRGB(255,170,60)
+local ORANGE_DARK  = Color3.fromRGB(180, 90, 0)
+local ORANGE_BTN   = Color3.fromRGB(255, 170, 60)
+local ORANGE_LIGHT = Color3.fromRGB(255, 210, 130)
 local WHITE = Color3.new(1,1,1)
 
--- GUI
-local Gui = Instance.new("ScreenGui", game.CoreGui)
+-- GUI BASE
+local Gui = Instance.new("ScreenGui")
 Gui.Name = "SiriguelaHub"
+Gui.Parent = game:GetService("CoreGui")
 Gui.ResetOnSpawn = false
 
 local Main = Instance.new("Frame", Gui)
-Main.Size = UDim2.new(0,460,0,340)
-Main.Position = UDim2.new(0.05,0,0.12,0)
+Main.Size = UDim2.new(0, 520, 0, 400)
+Main.Position = UDim2.new(0.05, 0, 0.15, 0)
 Main.BackgroundColor3 = ORANGE_DARK
 Main.BorderSizePixel = 0
 Main.Active = true
 Main.Draggable = true
 
--- TOP BAR
+-- TOPO
 local Top = Instance.new("Frame", Main)
-Top.Size = UDim2.new(1,0,0,32)
+Top.Size = UDim2.new(1, 0, 0, 34)
 Top.BackgroundColor3 = ORANGE_BTN
 Top.BorderSizePixel = 0
 
 local Title = Instance.new("TextLabel", Top)
-Title.Size = UDim2.new(1,-80,1,0)
-Title.Position = UDim2.new(0,10,0,0)
+Title.Size = UDim2.new(1, -70, 1, 0)
+Title.Position = UDim2.new(0, 10, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "🍊 Siriguela Hub"
-Title.TextColor3 = WHITE
+Title.Text = "🍊 Siriguela Hub | Yeet Edition"
 Title.Font = Enum.Font.GothamBold
-Title.TextSize = 15
+Title.TextSize = 14
+Title.TextColor3 = WHITE
 Title.TextXAlignment = Enum.TextXAlignment.Left
-
-local Min = Instance.new("TextButton", Top)
-Min.Size = UDim2.new(0,30,0,30)
-Min.Position = UDim2.new(1,-65,0,1)
-Min.Text = "S"
-Min.BackgroundColor3 = ORANGE_DARK
-Min.TextColor3 = WHITE
-Min.BorderSizePixel = 0
+Title.ZIndex = 2
 
 local Close = Instance.new("TextButton", Top)
-Close.Size = UDim2.new(0,30,0,30)
-Close.Position = UDim2.new(1,-32,0,1)
+Close.Size = UDim2.new(0, 34, 0, 34)
+Close.Position = UDim2.new(1, -34, 0, 0)
 Close.Text = "X"
 Close.BackgroundColor3 = Color3.fromRGB(160,0,0)
 Close.TextColor3 = WHITE
 Close.BorderSizePixel = 0
-
 Close.MouseButton1Click:Connect(function()
     Gui:Destroy()
 end)
 
--- CONTENT
-local Content = Instance.new("Frame", Main)
-Content.Position = UDim2.new(0,0,0,32)
-Content.Size = UDim2.new(1,0,1,-32)
-Content.BackgroundTransparency = 1
+local Minimize = Instance.new("TextButton", Top)
+Minimize.Size = UDim2.new(0, 34, 0, 34)
+Minimize.Position = UDim2.new(1, -70, 0, 0)
+Minimize.Text = "-"
+Minimize.BackgroundColor3 = Color3.fromRGB(100,50,0)
+Minimize.TextColor3 = WHITE
+Minimize.BorderSizePixel = 0
 
 local minimized = false
-Min.MouseButton1Click:Connect(function()
+
+-- CONTENT
+local Content = Instance.new("Frame", Main)
+Content.Position = UDim2.new(0, 0, 0, 34)
+Content.Size = UDim2.new(1, 0, 1, -34)
+Content.BackgroundTransparency = 1
+
+Minimize.MouseButton1Click:Connect(function()
     minimized = not minimized
-    Content.Visible = not minimized
-    Main.Size = minimized and UDim2.new(0,140,0,32) or UDim2.new(0,460,0,340)
+    for _,v in pairs(Content:GetChildren()) do
+        if v ~= Tabs then
+            v.Visible = not minimized
+        end
+    end
 end)
 
--- ABAS
+-- ABAS LATERAIS
 local Tabs = Instance.new("Frame", Content)
-Tabs.Size = UDim2.new(0,130,1,0)
+Tabs.Size = UDim2.new(0, 140, 1, 0)
 Tabs.BackgroundColor3 = ORANGE_BTN
 Tabs.BorderSizePixel = 0
+Tabs.ZIndex = 2
 
-local function TabButton(text,y,cb)
+local function TabButton(txt, y, cb)
     local b = Instance.new("TextButton", Tabs)
-    b.Size = UDim2.new(1,-10,0,30)
-    b.Position = UDim2.new(0,5,0,y)
-    b.Text = text
+    b.Size = UDim2.new(1, -10, 0, 30)
+    b.Position = UDim2.new(0, 5, 0, y)
+    b.Text = txt
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 13
     b.BackgroundColor3 = ORANGE_DARK
     b.TextColor3 = WHITE
     b.BorderSizePixel = 0
@@ -93,42 +111,53 @@ local function TabButton(text,y,cb)
     return b
 end
 
--- PÁGINAS
+-- PÁGINAS COM SCROLL
 local function Page()
-    local f = Instance.new("Frame", Content)
-    f.Position = UDim2.new(0,130,0,0)
-    f.Size = UDim2.new(1,-130,1,0)
-    f.Visible = false
+    local f = Instance.new("ScrollingFrame", Content)
+    f.Position = UDim2.new(0, 140, 0, 0)
+    f.Size = UDim2.new(1, -140, 1, 0)
+    f.CanvasSize = UDim2.new(0,0,0,0)
+    f.ScrollBarThickness = 6
     f.BackgroundTransparency = 1
+
+    local layout = Instance.new("UIListLayout")
+    layout.Parent = f
+    layout.SortOrder = Enum.SortOrder.LayoutOrder
+    layout.Padding = UDim.new(0,5)
+    layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+        f.CanvasSize = UDim2.new(0,0,0,layout.AbsoluteContentSize.Y + 10)
+    end)
+
     return f
 end
 
-local Troll = Page()
-local Cmds = Page()
-local Tools = Page()
-local Protect = Page()
+local Troll   = Page()
+local Cmds    = Page()
+local PlayerP = Page()
+local Tools   = Page()
 
 Troll.Visible = true
 
-TabButton("Troll",10,function()
-    Troll.Visible=true Cmds.Visible=false Tools.Visible=false Protect.Visible=false
+TabButton("Troll", 10, function()
+    Troll.Visible=true Cmds.Visible=false PlayerP.Visible=false Tools.Visible=false
 end)
-TabButton("Comandos",50,function()
-    Troll.Visible=false Cmds.Visible=true Tools.Visible=false Protect.Visible=false
+TabButton("Cmds", 45, function()
+    Troll.Visible=false Cmds.Visible=true PlayerP.Visible=false Tools.Visible=false
 end)
-TabButton("Tools",90,function()
-    Troll.Visible=false Cmds.Visible=false Tools.Visible=true Protect.Visible=false
+TabButton("Player", 80, function()
+    Troll.Visible=false Cmds.Visible=false PlayerP.Visible=true Tools.Visible=false
 end)
-TabButton("Proteção",130,function()
-    Troll.Visible=false Cmds.Visible=false Tools.Visible=false Protect.Visible=true
+TabButton("Tools", 115, function()
+    Troll.Visible=false Cmds.Visible=false PlayerP.Visible=false Tools.Visible=true
 end)
 
--- BOTÃO PADRÃO
-local function Button(parent,text,y,cb)
+-- FUNÇÃO BOTÃO
+local function Button(parent, text, cb)
     local b = Instance.new("TextButton", parent)
-    b.Size = UDim2.new(1,-20,0,30)
-    b.Position = UDim2.new(0,10,0,y)
+    b.Size = UDim2.new(1, -20, 0, 30)
     b.Text = text
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 13
     b.BackgroundColor3 = ORANGE_BTN
     b.TextColor3 = WHITE
     b.BorderSizePixel = 0
@@ -136,177 +165,153 @@ local function Button(parent,text,y,cb)
     return b
 end
 
-------------------------------------------------
--- TROLL
-------------------------------------------------
-local Selected
+-- =====================================
+-- ABA TROLL
+-- =====================================
+local SelectedPlayer = nil
+local viewOn = false
 
--- LISTA
-local List = Instance.new("ScrollingFrame", Troll)
-List.Size = UDim2.new(1,-20,0,130)
-List.Position = UDim2.new(0,10,0,10)
-List.CanvasSize = UDim2.new(0,0,0,0)
-List.ScrollBarThickness = 6
-List.BackgroundTransparency = 1
+-- LISTA DE PLAYERS
+local PlayerList = Instance.new("ScrollingFrame", Troll)
+PlayerList.Size = UDim2.new(1, -20, 0, 180)
+PlayerList.Position = UDim2.new(0, 10, 0, 10)
+PlayerList.BackgroundTransparency = 1
+PlayerList.ScrollBarThickness = 6
 
-local function RefreshList()
-    for _,v in pairs(List:GetChildren()) do
+local layout = Instance.new("UIListLayout")
+layout.Parent = PlayerList
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+layout.Padding = UDim.new(0,5)
+layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    PlayerList.CanvasSize = UDim2.new(0,0,0,layout.AbsoluteContentSize.Y + 10)
+end)
+
+local RefreshBtn = Instance.new("TextButton", Troll)
+RefreshBtn.Size = UDim2.new(0.5,-5,0,26)
+RefreshBtn.Position = UDim2.new(0,10,0,200)
+RefreshBtn.Text = "Atualizar"
+RefreshBtn.BackgroundColor3 = ORANGE_LIGHT
+RefreshBtn.TextColor3 = Color3.new(0,0,0)
+RefreshBtn.BorderSizePixel = 0
+
+local function RefreshPlayers()
+    for _,v in pairs(PlayerList:GetChildren()) do
         if v:IsA("TextButton") then v:Destroy() end
     end
-    local y = 0
     for _,p in pairs(Players:GetPlayers()) do
         if p ~= LP then
-            local b = Instance.new("TextButton", List)
-            b.Size = UDim2.new(1,-5,0,28)
-            b.Position = UDim2.new(0,0,0,y)
+            local b = Instance.new("TextButton", PlayerList)
+            b.Size = UDim2.new(1,-5,0,26)
             b.Text = p.Name
-            b.BackgroundColor3 = ORANGE_LIGHT
+            b.BackgroundColor3 = ORANGE_DARK
             b.TextColor3 = WHITE
             b.BorderSizePixel = 0
             b.MouseButton1Click:Connect(function()
-                Selected = p
+                SelectedPlayer = p
             end)
-            y += 30
         end
     end
-    List.CanvasSize = UDim2.new(0,0,0,y)
 end
-RefreshList()
-Players.PlayerAdded:Connect(RefreshList)
-Players.PlayerRemoving:Connect(RefreshList)
+RefreshBtn.MouseButton1Click:Connect(RefreshPlayers)
+RefreshPlayers()
 
--- VIEW
-local viewing = false
-Button(Troll,"View (Toggle)",150,function()
-    if Selected and Selected.Character and LP.Character then
-        workspace.CurrentCamera.CameraSubject =
-            viewing and LP.Character:FindFirstChildOfClass("Humanoid")
-            or Selected.Character:FindFirstChildOfClass("Humanoid")
-        viewing = not viewing
+-- VIEW TOGGLE
+Button(Troll, "View (Toggle)", function()
+    viewOn = not viewOn
+end)
+
+RunService.RenderStepped:Connect(function()
+    if viewOn and SelectedPlayer and SelectedPlayer.Character then
+        local hum = SelectedPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if hum then
+            Camera.CameraSubject = hum
+        end
+    else
+        if LP.Character then
+            Camera.CameraSubject = LP.Character:FindFirstChildOfClass("Humanoid")
+        end
     end
 end)
 
--- FLING SELECIONADO (VIOLENTO)
-Button(Troll,"Fling Selecionado",190,function()
-    if not Selected or not Selected.Character or not LP.Character then return end
+-- TP PLAYER SELECIONADO
+Button(Troll, "TP Player Selecionado", function()
+    if SelectedPlayer and SelectedPlayer.Character and LP.Character then
+        LP.Character:WaitForChild("HumanoidRootPart").CFrame =
+            SelectedPlayer.Character:WaitForChild("HumanoidRootPart").CFrame * CFrame.new(0,0,2)
+    end
+end)
+
+-- YEET CLÁSSICO (FLING)
+Button(Troll, "Fling Selecionado (Yeet)", function()
+    if not SelectedPlayer then return end
+    if not LP.Character or not SelectedPlayer.Character then return end
+
     local hrp = LP.Character:FindFirstChild("HumanoidRootPart")
-    local thrp = Selected.Character:FindFirstChild("HumanoidRootPart")
+    local thrp = SelectedPlayer.Character:FindFirstChild("HumanoidRootPart")
     if not hrp or not thrp then return end
 
-    for _,v in pairs(LP.Character:GetDescendants()) do
-        if v:IsA("BasePart") then v.CanCollide = false end
-    end
+    if hrp:FindFirstChild("YeetForce") then hrp.YeetForce:Destroy() end
 
-    local bav = Instance.new("BodyAngularVelocity")
-    bav.AngularVelocity = Vector3.new(40000,40000,40000)
-    bav.MaxTorque = Vector3.new(9e9,9e9,9e9)
-    bav.P = 9e9
-    bav.Parent = hrp
+    local Thrust = Instance.new("BodyThrust")
+    Thrust.Name = "YeetForce"
+    Thrust.MaxForce = Vector3.new(1e9,1e9,1e9)
+    Thrust.Parent = hrp
 
-    local run = true
-    task.spawn(function()
-        while run and thrp.Parent do
-            hrp.CFrame = thrp.CFrame
-            RunService.Heartbeat:Wait()
+    local Run = RunService.Heartbeat:Connect(function()
+        if not SelectedPlayer or not SelectedPlayer.Character then
+            Thrust:Destroy()
+            Run:Disconnect()
+            return
         end
-    end)
-
-    task.delay(1,function()
-        run = false
-        bav:Destroy()
+        thrp = SelectedPlayer.Character:FindFirstChild("HumanoidRootPart")
+        if thrp then
+            hrp.CFrame = thrp.CFrame
+            Thrust.Location = thrp.Position
+        end
     end)
 end)
 
--- TOQUE FLING (SEPARADO)
-Button(Troll,"Toque Fling",230,function()
+-- TOQUE FLING
+Button(Troll, "Toque Fling", function()
     loadstring(game:HttpGet("https://pastebin.com/raw/LgZwZ7ZB", true))()
 end)
 
 -- BLACK HOLE
-Button(Troll,"Black Hole",270,function()
-    loadstring(game:HttpGet(
-        "https://raw.githubusercontent.com/Bac0nHck/Scripts/main/BringFlingPlayers",
-        true
-    ))("Siriguela Hub")
+Button(Troll, "Black Hole", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/diraDJ83/black-hole/refs/heads/main/trou%20noir.lua"))()
 end)
 
-------------------------------------------------
--- COMANDOS
-------------------------------------------------
-Button(Cmds,"Fly (VFly)",10,function()
-    loadstring(game:HttpGet(
-        "https://raw.githubusercontent.com/makkurokurosukescript/VFly-gui/refs/heads/main/VFly%20gui",
-        true))()
+-- =====================================
+-- PLAYER MODS
+-- =====================================
+local noclip = false
+Button(PlayerP, "Noclip (Toggle)", function()
+    noclip = not noclip
 end)
 
-Button(Cmds,"Noclip",50,function()
-    RunService.Stepped:Connect(function()
-        if LP.Character then
-            for _,v in pairs(LP.Character:GetDescendants()) do
-                if v:IsA("BasePart") then v.CanCollide=false end
+RunService.Stepped:Connect(function()
+    if noclip and LP.Character then
+        for _,v in pairs(LP.Character:GetDescendants()) do
+            if v:IsA("BasePart") then
+                v.CanCollide = false
             end
         end
-    end)
-end)
-
-------------------------------------------------
--- TOOLS
-------------------------------------------------
-Button(Tools,"TP Tool",10,function()
-    local t = Instance.new("Tool")
-    t.Name = "TP Tool"
-    t.RequiresHandle = false
-    t.Activated:Connect(function()
-        local m = LP:GetMouse()
-        if LP.Character then
-            LP.Character.HumanoidRootPart.CFrame =
-                CFrame.new(m.Hit.Position + Vector3.new(0,3,0))
-        end
-    end)
-    t.Parent = LP.Backpack
-end)
-
-Button(Tools,"BTools",50,function()
-    loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
-end)
-
-Button(Tools,"Sword",90,function()
-    local tool = Instance.new("Tool")
-    tool.Name = "Sword"
-    tool.Parent = LP.Backpack
-end)
-
-------------------------------------------------
--- PROTEÇÃO
-------------------------------------------------
-Button(Protect,"Anti Kick",10,function()
-    hookmetamethod(game,"__namecall",function(self,...)
-        if getnamecallmethod()=="Kick" then return end
-        return hookmetamethod(game,"__namecall")(self,...)
-    end)
-end)
-
-Button(Protect,"Anti Sit",50,function()
-    if LP.Character then
-        LP.Character:FindFirstChildOfClass("Humanoid").Sit = false
     end
 end)
 
-Button(Protect,"Anti Void",90,function()
-    RunService.Heartbeat:Connect(function()
-        if LP.Character and LP.Character:FindFirstChild("HumanoidRootPart") then
-            if LP.Character.HumanoidRootPart.Position.Y < -50 then
-                LP.Character.HumanoidRootPart.CFrame = CFrame.new(0,20,0)
-            end
+-- =====================================
+-- TOOLS
+-- =====================================
+Button(Tools, "TP Tool", function()
+    local t = Instance.new("Tool")
+    t.Name = "TP Tool"
+    t.RequiresHandle = false
+    t.Parent = LP.Backpack
+    t.Activated:Connect(function()
+        local m = LP:GetMouse()
+        if LP.Character then
+            LP.Character:WaitForChild("HumanoidRootPart").CFrame =
+                CFrame.new(m.Hit.Position + Vector3.new(0,3,0))
         end
     end)
-end)
-
--- NOTIFICAÇÃO
-pcall(function()
-    game:GetService("StarterGui"):SetCore("SendNotification",{
-        Title="Siriguela Hub",
-        Text="Carregado com sucesso 🍊",
-        Duration=5
-    })
 end)
